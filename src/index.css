@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                  'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+               'Helvetica Neue', Arial, sans-serif;
+  --color-bg: #F4EFE4;
+  --color-surface: #ffffff;
+  --color-surface-2: #F0EAD6;
+  --color-border: #D8CEBE;
+  --color-text: #16301F;
+  --color-text-muted: #3E4A39;
+  --color-accent: #F2B705;
+  --color-accent-foreground: #16301F;
+  --color-secondary: #A9744F;
+  --color-secondary-foreground: #F4EFE4;
+  --color-organik: #2E7D32;
+  --color-anorganik: #F9A825;
+  --color-b3: #C62828;
+  --color-residu: #616161;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --duration-short: 150ms;
+  --duration-medium: 300ms;
+  --duration-long: 500ms;
+}
+
+/* Aturan dasar ditaruh di layer base supaya utility Tailwind tetap menang */
+@layer base {
+  html {
+    @apply antialiased;
+    color-scheme: light;
+    font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
+  }
+
+  body {
+    @apply bg-[var(--color-bg)] text-[var(--color-text)] font-sans;
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  h1 { font-size: 3.5rem; }
+  h2 { font-size: 2.75rem; }
+  h3 { font-size: 2.25rem; }
+  h4 { font-size: 1.75rem; }
+  h5 { font-size: 1.5rem; }
+  h6 { font-size: 1.25rem; }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgb(242 183 5 / 0.2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Sorotan stabilo kuning di belakang satu kata pada judul */
+  .marker-bg {
+    display: inline;
+    padding: 0 2px;
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+    background-repeat: no-repeat;
+    background-size: 100% 58%;
+    background-position: 0 82%;
+    animation: marker-sweep 0.7s ease-out 0.35s 1 both;
+  }
+}
+
+/* Kartu terangkat. Tidak dilayer supaya tetap menang atas utility shadow-* */
+.card-hover-lift {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 6px 6px 0 0 var(--color-text);
+}
+
+.card-hover-lift:active {
+  transform: translateY(-1px);
+}
+
+.hero-headline-word {
+  display: inline-block;
+}
+
+@keyframes marker-sweep {
+  from { background-size: 0% 58%; }
+  to { background-size: 100% 58%; }
+}
