@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { ScrollTrigger, useGSAP } from '../lib/gsap'
 import { Hero } from '../components/layout/Hero'
 import { SortingScene } from '../components/layout/SortingScene'
-import { CategoryBento } from '../components/layout/CategoryBento'
 import { FrequentlySearched } from '../components/layout/FrequentlySearched'
 import { Timeline } from '../components/layout/Timeline'
 
@@ -24,7 +23,6 @@ export function Home() {
     <div ref={rootRef}>
       <Hero />
       <SortingScene />
-      <CategoryBento />
       <FrequentlySearched />
       <Timeline />
     </div>

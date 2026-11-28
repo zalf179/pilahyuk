@@ -18,8 +18,11 @@ export function Footer() {
           <Link to="/cari" className="underline decoration-2 underline-offset-4 hover:text-[var(--color-accent)]">
             Cari sampah
           </Link>
-          <Link to="/admin" className="underline decoration-2 underline-offset-4 hover:text-[var(--color-accent)]">
-            Admin
+          <Link to="/panduan" className="underline decoration-2 underline-offset-4 hover:text-[var(--color-accent)]">
+            Panduan pilah
+          </Link>
+          <Link to="/kuis" className="underline decoration-2 underline-offset-4 hover:text-[var(--color-accent)]">
+            Kuis pilah
           </Link>
         </div>
       </div>

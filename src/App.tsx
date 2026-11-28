@@ -1,11 +1,11 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Layout } from './components/ui/Layout'
 import { Toaster } from './components/ui/Toast'
 import { Home } from './pages/Home'
 import { SearchResults } from './pages/SearchResults'
 import { Detail } from './pages/Detail'
-import { AdminDashboard } from './pages/admin/Dashboard'
-import { AdminData } from './pages/admin/Data'
+import { Quiz } from './pages/Quiz'
+import { Panduan } from './pages/Panduan'
 
 function AppShell() {
   return (
@@ -14,9 +14,10 @@ function AppShell() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/cari" element={<SearchResults />} />
+          <Route path="/panduan" element={<Panduan />} />
           <Route path="/sampah/:id" element={<Detail />} />
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/admin/data" element={<AdminData />} />
+          <Route path="/kuis" element={<Quiz />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>
       <Toaster />
