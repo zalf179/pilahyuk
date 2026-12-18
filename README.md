@@ -142,14 +142,7 @@ server/
 ├── seed-data.js    # data awal 24 item sampah
 ├── seed.js         # migrasi + seed otomatis
 └── Dockerfile      # image backend
-docs/
-├── flowchart-pilahyuk.drawio   # diagram alur aplikasi
-└── prompt-flowchart.md         # prompt untuk membuat/mengubah diagram
 ```
-
-## Diagram alur
-
-File `docs/flowchart-pilahyuk.drawio` berisi tiga tab: **Alur Navigasi**, **Alur Cari & Detail**, dan **State Kuis**. Buka di <https://app.diagrams.net/> via **File → Open From → Device**. Prompt untuk membuat ulang diagram ada di `docs/prompt-flowchart.md`.
 
 ## Kredit video
 
