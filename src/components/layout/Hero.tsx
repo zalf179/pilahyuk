@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import type { ComponentType } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { enterFullscreen } from '../../utils/fullscreen.js'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { kategoriStyle } from '../../lib/categoryStyle'
 import { SearchBar } from '../SearchBar'
@@ -173,6 +174,17 @@ export function Hero() {
                 {chip}
               </button>
             ))}
+          </div>
+
+          <div data-anim="hero-intro">
+            <Link
+              to="/game"
+              onClick={() => void enterFullscreen()}
+              className="inline-flex items-center gap-2 rounded-md border-2 border-[var(--color-text)] bg-[var(--color-accent)] px-4 py-2 text-sm font-bold text-[var(--color-accent-foreground)] shadow-[3px_3px_0_0_var(--color-text)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_var(--color-text)]"
+            >
+              Main Game Pilah Yuk Rush
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
 

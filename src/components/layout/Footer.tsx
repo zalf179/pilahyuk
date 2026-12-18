@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { enterFullscreen } from '../../utils/fullscreen.js'
 
 export function Footer() {
   return (
@@ -23,6 +24,9 @@ export function Footer() {
           </Link>
           <Link to="/kuis" className="underline decoration-2 underline-offset-4 hover:text-[var(--color-accent)]">
             Kuis pilah
+          </Link>
+          <Link to="/game" onClick={() => void enterFullscreen()} className="underline decoration-2 underline-offset-4 hover:text-[var(--color-accent)]">
+            Main game
           </Link>
         </div>
       </div>
