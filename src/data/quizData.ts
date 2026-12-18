@@ -1,4 +1,3 @@
-import { sampahList } from './mockData'
 import type { KategoriSampah, Sampah } from '../types/sampah'
 
 export type TipeSoal = 'kategori' | 'daur-ulang'
@@ -53,10 +52,25 @@ const SUSUNAN: { id: number; tipe: TipeSoal }[] = [
   { id: 8, tipe: 'kategori' },
   { id: 6, tipe: 'daur-ulang' },
   { id: 9, tipe: 'kategori' },
+  // Item baru (disamakan dengan data web/DB)
+  { id: 11, tipe: 'kategori' },
+  { id: 12, tipe: 'kategori' },
+  { id: 13, tipe: 'daur-ulang' },
+  { id: 14, tipe: 'kategori' },
+  { id: 15, tipe: 'kategori' },
+  { id: 16, tipe: 'daur-ulang' },
+  { id: 17, tipe: 'kategori' },
+  { id: 18, tipe: 'daur-ulang' },
+  { id: 19, tipe: 'kategori' },
+  { id: 20, tipe: 'kategori' },
+  { id: 21, tipe: 'daur-ulang' },
+  { id: 22, tipe: 'kategori' },
+  { id: 23, tipe: 'kategori' },
+  { id: 24, tipe: 'daur-ulang' },
 ]
 
-function buatSoal({ id, tipe }: { id: number; tipe: TipeSoal }): SoalKuis | null {
-  const item = sampahList.find((sampah) => sampah.id_sampah === id)
+function buatSoal(items: Sampah[], { id, tipe }: { id: number; tipe: TipeSoal }): SoalKuis | null {
+  const item = items.find((sampah) => sampah.id_sampah === id)
   if (!item) return null
 
   if (tipe === 'kategori') {
@@ -82,4 +96,6 @@ function buatSoal({ id, tipe }: { id: number; tipe: TipeSoal }): SoalKuis | null
   }
 }
 
-export const soalKuis: SoalKuis[] = SUSUNAN.map(buatSoal).filter((soal): soal is SoalKuis => soal !== null)
+export function buildSoalKuis(items: Sampah[]): SoalKuis[] {
+  return SUSUNAN.map((s) => buatSoal(items, s)).filter((soal): soal is SoalKuis => soal !== null)
+}

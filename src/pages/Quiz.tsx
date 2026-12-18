@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ComponentType } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Ban, Check, Recycle, RotateCcw, X } from 'lucide-react'
@@ -9,9 +9,10 @@ import { illustrationForName } from '../components/illustrations/getIllustration
 import { BottleCap, Leaf, PaperScrap } from '../components/illustrations/HeroItems'
 import { AnorganikBin, B3Bin, OrganicBin, ResiduBin } from '../components/illustrations/WasteBins'
 import type { OpsiSoal, SoalKuis } from '../data/quizData'
-import { soalKuis } from '../data/quizData'
+import { buildSoalKuis } from '../data/quizData'
+import { getAll } from '../lib/api'
 import { useQuiz } from '../hooks/useQuiz'
-import type { KategoriSampah } from '../types/sampah'
+import type { KategoriSampah, Sampah } from '../types/sampah'
 import './quiz.css'
 
 type IlustrasiProps = { width?: number; height?: number; className?: string }
@@ -380,7 +381,33 @@ function Hasil({ skor, total, riwayat, onUlang }: HasilProps) {
 }
 
 export function Quiz() {
-  const { fase, soalSekarang, indeks, total, pilihan, riwayat, skor, mulai, jawab, lanjut } = useQuiz(soalKuis)
+  const [items, setItems] = useState<Sampah[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let active = true
+    setLoading(true)
+    getAll({ pageSize: 100 })
+      .then((res) => {
+        if (!active) return
+        setItems(res.items)
+        setError(null)
+      })
+      .catch((err) => {
+        if (!active) return
+        setError(err instanceof Error ? err.message : 'Gagal memuat data kuis')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const soalKuis = useMemo(() => buildSoalKuis(items), [items])
+  const { fase, soalSekarang, indeks, total, totalSesi, pilihan, riwayat, skor, mulai, jawab, lanjut } = useQuiz(soalKuis)
 
   useEffect(() => {
     if (fase !== 'bermain' || !soalSekarang) return
@@ -404,8 +431,17 @@ export function Quiz() {
 
   return (
     <>
-      {fase === 'intro' || !soalSekarang ? (
-        <Intro onMulai={mulai} total={soalKuis.length} />
+      {loading ? (
+        <section className="py-16 text-center">
+          <p className="font-heading text-lg font-bold text-[var(--color-text-muted)]">Memuat soal kuis...</p>
+        </section>
+      ) : error ? (
+        <section className="py-16 text-center">
+          <p className="font-heading text-lg font-bold text-[#C62828]">Gagal memuat data kuis</p>
+          <p className="mt-2 text-sm text-[var(--color-text-muted)]">{error}</p>
+        </section>
+      ) : fase === 'intro' || !soalSekarang ? (
+        <Intro onMulai={mulai} total={totalSesi} />
       ) : fase === 'hasil' ? (
         <Hasil skor={skor} total={total} riwayat={riwayat} onUlang={mulai} />
       ) : (

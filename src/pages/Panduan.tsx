@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, Search, X } from 'lucide-react'
 import { Button } from '../components/ui/Button'
@@ -7,9 +7,9 @@ import { VideoEdukasi } from '../components/layout/VideoEdukasi'
 import { illustrationForName } from '../components/illustrations/getIllustration'
 import { AnorganikBin, B3Bin, OrganicBin, ResiduBin } from '../components/illustrations/WasteBins'
 import { kategoriStyle, jenisBadgeVariant } from '../lib/categoryStyle'
-import { sampahList } from '../data/mockData'
+import { getAll } from '../lib/api'
 import { JEBAKAN_PANDUAN, PANDUAN_KATEGORI } from '../data/panduanData'
-import type { KategoriSampah } from '../types/sampah'
+import type { KategoriSampah, Sampah } from '../types/sampah'
 
 const BIN: Record<KategoriSampah, typeof OrganicBin> = {
   Organik: OrganicBin,
@@ -125,12 +125,12 @@ function LangkahPanduan() {
   )
 }
 
-function DetailKategori() {
+function DetailKategori({ items }: { items: Sampah[] }) {
   const [aktif, setAktif] = useState<KategoriSampah>('Organik')
   const panduan = PANDUAN_KATEGORI.find((item) => item.kategori === aktif) ?? PANDUAN_KATEGORI[0]
   const style = kategoriStyle[aktif]
   const Bin = BIN[aktif]
-  const contoh = sampahList.filter((item) => item.kategori === aktif)
+  const contoh = items.filter((item) => item.kategori === aktif)
 
   return (
     <section className="py-8">
@@ -214,7 +214,7 @@ function DetailKategori() {
   )
 }
 
-function JebakanPanduan() {
+function JebakanPanduan({ items }: { items: Sampah[] }) {
   return (
     <section className="py-8">
       <div className="mb-6 max-w-2xl">
@@ -225,7 +225,7 @@ function JebakanPanduan() {
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         {JEBAKAN_PANDUAN.map((jebakan) => {
-          const item = sampahList.find((sampah) => sampah.id_sampah === jebakan.id)
+          const item = items.find((sampah) => sampah.id_sampah === jebakan.id)
           if (!item) return null
           return (
             <article
@@ -260,12 +260,28 @@ function JebakanPanduan() {
 }
 
 export function Panduan() {
+  const [items, setItems] = useState<Sampah[]>([])
+
+  useEffect(() => {
+    let active = true
+    getAll({ pageSize: 100 })
+      .then((res) => {
+        if (active) setItems(res.items)
+      })
+      .catch(() => {
+        // Panduan statis tetap bisa ditampilkan; contoh dari DB hanya pelengkap.
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
   return (
     <div className="flex flex-col">
       <HeroPanduan />
       <LangkahPanduan />
-      <DetailKategori />
-      <JebakanPanduan />
+      <DetailKategori items={items} />
+      <JebakanPanduan items={items} />
 
       <section className="mt-6 flex flex-col items-start gap-4 rounded-2xl border-2 border-[var(--color-text)] bg-[var(--color-accent)] p-6 shadow-[6px_6px_0_0_var(--color-text)] sm:flex-row sm:items-center sm:justify-between">
         <div>

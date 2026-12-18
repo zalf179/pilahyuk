@@ -26,20 +26,22 @@ function siapkanPutaran(soal: SoalKuis[]): SoalKuis[] {
  * State machine kuis: intro -> bermain -> hasil, dengan satu jawaban per soal.
  * Putaran dan urutan opsi diacak setiap kali kuis dimulai agar bisa diulang.
  */
-export function useQuiz(soal: SoalKuis[]) {
+export function useQuiz(soal: SoalKuis[], jumlahSoal = 10) {
   const [fase, setFase] = useState<FaseKuis>('intro')
   const [putaran, setPutaran] = useState<SoalKuis[]>([])
   const [indeks, setIndeks] = useState(0)
   const [pilihan, setPilihan] = useState<string | null>(null)
   const [riwayat, setRiwayat] = useState<RiwayatJawaban[]>([])
 
+  const totalSesi = Math.min(jumlahSoal, soal.length)
+
   const mulai = useCallback(() => {
-    setPutaran(siapkanPutaran(soal))
+    setPutaran(siapkanPutaran(soal).slice(0, jumlahSoal))
     setIndeks(0)
     setPilihan(null)
     setRiwayat([])
     setFase('bermain')
-  }, [soal])
+  }, [soal, jumlahSoal])
 
   const jawab = useCallback(
     (value: string) => {
@@ -75,6 +77,7 @@ export function useQuiz(soal: SoalKuis[]) {
     soalSekarang: putaran[indeks],
     indeks,
     total: putaran.length,
+    totalSesi,
     pilihan,
     riwayat,
     skor: riwayat.filter((jawaban) => jawaban.benar).length,

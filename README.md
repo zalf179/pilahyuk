@@ -36,18 +36,39 @@ Halaman admin sudah tidak tersedia.
 - GSAP + `@gsap/react` untuk animasi
 - Lucide React untuk ikon
 - Oxlint untuk linting
+- Express 5 + MySQL (`mysql2`) untuk API & database data sampah
 - Docker + Nginx untuk deployment
 
 ## Menjalankan secara lokal
 
-Butuh Node.js 22 dan npm.
+Butuh Node.js 22, npm, dan MySQL yang sudah berjalan.
+
+1. Siapkan database MySQL (contoh pakai Docker):
+
+```bash
+docker compose up -d db
+```
+
+2. Jalankan backend API (terminal 1):
+
+```bash
+cd server
+npm install
+npm run dev
+```
+
+Backend berjalan di `http://localhost:3001`. Saat start, backend otomatis membuat tabel `sampah` dan mengisi data awal (seed) jika tabel masih kosong.
+
+3. Jalankan frontend (terminal 2):
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Aplikasi tersedia di `http://localhost:5173`.
+Frontend tersedia di `http://localhost:5173`. Request `/api/*` dari Vite akan diproxy ke backend (`localhost:3001`).
+
+Konfigurasi database backend bisa diubah lewat environment variable: `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `PORT`.
 
 Perintah lain:
 
@@ -63,17 +84,17 @@ npm run preview   # pratinjau hasil build
 docker compose up -d --build
 ```
 
-- Frontend: <http://localhost:5173> (Nginx port 80 dipetakan ke 5173)
+- Frontend: <http://localhost:5173> (Nginx port 80 dipetakan ke 5173, `/api` diproxy ke backend)
+- Backend API: <http://localhost:3001>
 - MySQL: port `3306`
 
 Kalau ingin membangun ulang image dan mengganti container yang lama:
 
 ```bash
-docker compose build frontend
-docker compose up -d --force-recreate
+docker compose up -d --build --force-recreate
 ```
 
-> Saat ini data sampah masih bersumber dari `src/data/mockData.ts` melalui `src/lib/api.ts`. Service MySQL sudah disiapkan di `docker-compose.yml`, tetapi belum dipakai oleh frontend.
+> Data sampah sekarang disimpan di MySQL (tabel `sampah`). Backend Express (`server/`) menangani API dan melakukan migrasi + seed data awal secara otomatis saat start.
 
 ## Struktur singkat
 
@@ -84,9 +105,15 @@ src/
 │   ├── layout/     # Hero, SortingScene, FrequentlySearched, Navbar, Footer, VideoEdukasi
 │   ├── illustrations/ # ilustrasi sampah dan tempat sampah
 │   └── ui/         # Button, Badge, Layout, Toast, dll.
-├── data/           # mockData, quizData, panduanData
+├── data/           # quizData, panduanData
 ├── hooks/          # useQuiz, useDebounce
-└── lib/            # api, gsap, categoryStyle, utils
+└── lib/            # api (HTTP client), gsap, categoryStyle, utils
+server/
+├── index.js        # Express API (/api/sampah)
+├── db.js           # koneksi MySQL (mysql2 pool)
+├── schema.sql      # skema tabel `sampah`
+├── seed-data.js    # data awal sampah
+└── seed.js         # migrasi + seed otomatis
 docs/
 ├── flowchart-pilahyuk.drawio   # diagram alur aplikasi
 └── prompt-flowchart.md         # prompt untuk membuat/mengubah diagram
